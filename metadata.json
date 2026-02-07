@@ -1,0 +1,8 @@
+
+{
+  "name": "BusPro Driver Portal",
+  "description": "A comprehensive management suite for public transit bus drivers, featuring real-time flight tracking, schedule visualization, vehicle statistics, and AI-powered complaint analysis.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
