@@ -1,67 +1,57 @@
-# 🚍 BusDriver App
+# 🚌 BusPro Driver Portal
 
 <div align="center">
   <img src="https://static.vecteezy.com/system/resources/thumbnails/029/887/719/small_2x/minimal-and-abstract-logo-of-bus-icon-school-bus-silhouette-isolated-design-dark-bus-vector.jpg" 
-       alt="BusDriver App Logo" 
+       alt="BusPro Driver Portal Logo" 
        width="150" 
        height="150" />
 </div>
 
-**BusDriver App** — bu shahar va shaharlararo avtobuslarni kuzatish va boshqarish uchun mo‘ljallangan mobil ilova.  
-Ilova haydovchilar, yo‘lovchilar va transport boshqaruvchilari uchun **qulaylik va samaradorlik** yaratadi.
+**BusPro Driver Portal** — bu haydovchilar va transport kompaniyalari uchun mo‘ljallangan portal bo‘lib, **yo‘nalishlarni kuzatish, ish jadvali, statistika va hisobotlarni boshqarish** imkonini beradi.
 
 ---
 
 ## ✨ Asosiy Funktsiyalari
 
-### 1️⃣ Yo‘nalishlar va Jadvallar
-- Shahar ichidagi barcha avtobus yo‘nalishlarini ko‘rsatadi.
-- Har bir avtobusning kelish va ketish vaqtini **real vaqt rejimida** kuzatish mumkin.
+### 1️⃣ Haydovchi Paneli
+- Shaxsiy ma’lumotlar va ish jadvali.
+- Rejalashtirilgan yo‘nalishlar va avtobuslar.
 
-### 2️⃣ Avtobus Joylashuvi (GPS)
-- Yo‘lovchilar qayerda avtobus borligini **xaritada** ko‘rishi mumkin.
-- Haydovchilar uchun yo‘l xaritasi va **optimal yo‘nalishlar** mavjud.
+### 2️⃣ Yo‘nalish va Transport Nazorati
+- Real vaqt rejimida avtobuslarni kuzatish.
+- Yo‘lovchi statistikasi va bandlik ko‘rsatkichlari.
 
-### 3️⃣ Chiptalar va To‘lovlar
-- Elektron chipta sotib olish imkoniyati.
-- To‘lovlarni **ilova orqali** amalga oshirish.
+### 3️⃣ Bildirishnomalar
+- Yo‘nalishdagi o‘zgarishlar yoki kechikishlar haqida bildirishnoma.
 
-### 4️⃣ Statistika va Hisobotlar
-- Haydovchilar qancha yo‘lovchi olganini ko‘rishi mumkin.
-- Yo‘lovchilar uchun mashhur vaqtlarda avtobuslar **band yoki bo‘shligini** ko‘rsatadi.
+### 4️⃣ Hisobotlar
+- Haydovchining ish faoliyati va yo‘lovchi statistikasi.
+- Transport kompaniyasi uchun umumiy hisobotlar.
 
-### 5️⃣ Bildirishnomalar
-- Avtobus kechiksa yoki yo‘nalishda o‘zgarish bo‘lsa **bildirishnoma** keladi.
-- Yo‘lovchilar avtobus kelishidan oldin **tayyorlanadi**.
+### 5️⃣ Integratsiyalar
+- Mobil to‘lov tizimlari (Payme, Click va h.k.)
+- Google Maps yoki boshqa xaritalar.
 
 ---
 
 ## 👥 Kimlar uchun foydali?
-- **Yo‘lovchilar:** Real vaqt rejimida avtobuslarni kuzatib, vaqtni tejashadi.
-- **Haydovchilar:** Yo‘nalishlar, jadval va yo‘lovchi statistikasi bilan ishlash osonlashadi.
-- **Transport boshqaruvi:** Shahar transportini samarali rejalashtirish va nazorat qilish mumkin.
-
----
-
-## ⚡ Qo‘shimcha Imkoniyatlar
-- Avtobusdagi yo‘lovchi sonini hisoblash.
-- Mashina harakat tezligi va yo‘nalishdagi muammolarni avtomatik aniqlash.
-- Foydalanuvchi fikr-mulohazalarini yig‘ish va xizmat sifatini oshirish.
+- **Haydovchilar:** O‘z ish jadvali va yo‘nalishlarini ko‘rib, real vaqt rejimida kuzatishadi.  
+- **Transport kompaniyasi:** Avtobuslarni boshqarish, yo‘lovchi statistikasi va hisobotlarni olish.
 
 ---
 
 ## 🛠️ Texnologiyalar
-- React / React Native
-- Firebase yoki boshqa **real-time** ma’lumot bazasi
-- Google Maps API yoki OpenStreetMap
-- Mobile to‘lov integratsiyasi (Payme, Click, Stripe va h.k.)
+- React / React Native (frontend)  
+- Node.js / Express (backend)  
+- Firebase yoki PostgreSQL (ma’lumot bazasi)  
+- Google Maps API / OpenStreetMap  
 
 ---
 
 ## 💻 O‘rnatish
 
 ```bash
-git clone https://github.com/username/BusDriverApp.git
-cd BusDriverApp
+git clone https://github.com/username/BusPro-Driver-Portal.git
+cd BusPro-Driver-Portal
 npm install
 npm start
