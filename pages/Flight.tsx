@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { MapPin, Navigation, Users, Shield, Clock } from 'lucide-react';
+import { MapPin, Navigation, Users, Shield, Clock, TrendingUp, AlertTriangle } from 'lucide-react';
 
 const Flight: React.FC = () => {
   const [progress, setProgress] = useState(35);
@@ -75,7 +75,7 @@ const Flight: React.FC = () => {
                 <p className="font-bold">14.2 km</p>
             </div>
             <div className="text-center">
-                <TrendingUpIcon className="mx-auto text-slate-400 mb-2" size={20} />
+                <TrendingUp className="mx-auto text-slate-400 mb-2" size={20} />
                 <p className="text-xs text-slate-500">Speed</p>
                 <p className="font-bold">42 km/h</p>
             </div>
@@ -90,7 +90,7 @@ const Flight: React.FC = () => {
       <div className="bg-slate-900 rounded-3xl p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
         <div className="flex items-center gap-4">
             <div className="p-3 bg-red-500/20 rounded-2xl">
-                <AlertTriangleIcon className="text-red-500" />
+                <AlertTriangle className="text-red-500" />
             </div>
             <div>
                 <p className="font-bold text-lg">Emergency Protocol</p>
@@ -104,20 +104,5 @@ const Flight: React.FC = () => {
     </div>
   );
 };
-
-const TrendingUpIcon = ({ className, size }: any) => (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-        <polyline points="16 7 22 7 22 13"></polyline>
-    </svg>
-);
-
-const AlertTriangleIcon = ({ className }: any) => (
-    <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-        <line x1="12" y1="9" x2="12" y2="13"></line>
-        <line x1="12" y1="17" x2="12.01" y2="17"></line>
-    </svg>
-);
 
 export default Flight;

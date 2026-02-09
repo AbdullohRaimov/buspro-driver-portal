@@ -1,16 +1,28 @@
 
 import React, { useState } from 'react';
 import { NAV_ITEMS } from '../constants';
-import { Menu, X, Bell, User as UserIcon } from 'lucide-react';
+import { Menu, X, User as UserIcon } from 'lucide-react';
+import BellButton from './BellButton';
+import Profile from './Profile';
+import { Driver } from '../types';
 
 interface LayoutProps {
   children: React.ReactNode;
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  driver: Driver | null;
+  setDriver: React.Dispatch<React.SetStateAction<Driver | null>>;
 }
 
-export const Layout: React.FC<LayoutProps> = ({ children, activeTab, setActiveTab }) => {
+export const Layout: React.FC<LayoutProps> = ({ children, activeTab, setActiveTab, driver, setDriver }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [notifications, setNotifications] = useState([
+    { id: 1, message: 'New schedule assigned', time: '2 min ago' },
+    { id: 2, message: 'Payment processed', time: '1 hour ago' },
+    { id: 3, message: 'System maintenance scheduled', time: '3 hours ago' },
+  ]);
 
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-900">
@@ -83,12 +95,12 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, setActiveTa
           </h1>
 
           <div className="flex items-center gap-4">
-            <button className="relative p-2 text-slate-500 hover:bg-slate-100 rounded-full">
-              <Bell size={20} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
-            </button>
+            <BellButton count={notifications.length} onClick={() => setIsNotificationsOpen(true)} />
             <div className="h-8 w-px bg-slate-200"></div>
-            <button className="flex items-center gap-2 p-1 hover:bg-slate-100 rounded-lg">
+            <button
+              className="flex items-center gap-2 p-1 hover:bg-slate-100 rounded-lg"
+              onClick={() => setIsProfileOpen(true)}
+            >
               <div className="w-8 h-8 bg-slate-200 rounded-full flex items-center justify-center text-slate-600">
                 <UserIcon size={18} />
               </div>
@@ -96,6 +108,59 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, setActiveTa
             </button>
           </div>
         </header>
+
+        {/* Profile Modal */}
+        {isProfileOpen && (
+          <>
+            <div className="fixed inset-0 bg-black/50 z-50" onClick={() => setIsProfileOpen(false)} />
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+              <div className="w-full max-w-3xl bg-white rounded-2xl shadow-lg overflow-auto">
+                <div className="flex items-center justify-end p-3">
+                  <button className="p-2 rounded-md text-slate-600" onClick={() => setIsProfileOpen(false)}>
+                    <X />
+                  </button>
+                </div>
+                <div className="p-6">
+                  <Profile driver={driver} setDriver={setDriver} />
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+
+        {/* Notifications Modal */}
+        {isNotificationsOpen && (
+          <>
+            <div className="fixed inset-0 bg-black/50 z-50" onClick={() => setIsNotificationsOpen(false)} />
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+              <div className="w-full max-w-2xl bg-white rounded-2xl shadow-lg overflow-auto">
+                <div className="flex items-center justify-between p-4 border-b border-slate-200">
+                  <h2 className="text-xl font-bold text-slate-800">Notifications</h2>
+                  <button className="p-2 rounded-md text-slate-600" onClick={() => setIsNotificationsOpen(false)}>
+                    <X />
+                  </button>
+                </div>
+                <div className="p-6">
+                  {notifications.length > 0 ? (
+                    <div className="space-y-3">
+                      {notifications.map((notif) => (
+                        <div
+                          key={notif.id}
+                          className="p-4 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer"
+                        >
+                          <p className="font-medium text-slate-800">{notif.message}</p>
+                          <p className="text-sm text-slate-500 mt-1">{notif.time}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-center text-slate-500">No notifications</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </>
+        )}
 
         {/* Scrollable Page Content */}
         <div className="flex-1 overflow-y-auto p-4 lg:p-8">

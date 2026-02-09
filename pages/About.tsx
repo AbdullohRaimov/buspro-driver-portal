@@ -27,8 +27,8 @@ const About: React.FC = () => {
            <div className="w-12 h-12 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
              <Cpu />
            </div>
-           <h4 className="font-bold mb-2">AI Insights</h4>
-           <p className="text-sm text-slate-500">Gemini-powered feedback analysis and maintenance tips.</p>
+           <h4 className="font-bold mb-2">Help for Drivers</h4>
+           <p className="text-sm text-slate-500">Guided assistance and troubleshooting for all driver needs.  </p>
         </div>
         <div className="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm">
            <div className="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -44,7 +44,7 @@ const About: React.FC = () => {
         <div className="flex justify-center gap-6 mt-4">
            <a href="#" className="text-slate-400 hover:text-blue-600 transition-colors">Privacy Policy</a>
            <a href="#" className="text-slate-400 hover:text-blue-600 transition-colors">Terms of Service</a>
-           <a href="#" className="text-slate-400 hover:text-blue-600 transition-colors">Contact Fleet Admin</a>
+           <a href="#" className="text-slate-400 hover:text-blue-600 transition-colors">Contact Fleet Admin: 94 318 1600</a>
         </div>
       </div>
     </div>

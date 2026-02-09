@@ -18,7 +18,6 @@ export const NAV_ITEMS = [
   { id: 'stats', label: 'Bus Stats', icon: <Activity size={20} /> },
   { id: 'complaints', label: 'Complaints', icon: <AlertCircle size={20} /> },
   { id: 'news', label: 'Park News', icon: <Newspaper size={20} /> },
-  { id: 'profile', label: 'My Info', icon: <User size={20} /> },
   { id: 'about', label: 'About', icon: <Info size={20} /> },
 ];
 
